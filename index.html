@@ -3,284 +3,254 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A-Z 영단어 발음/뜻 맞추기 퀴즈</title>
+    <title>파닉스 알파벳 챌린지 20 🏆</title>
     <style>
+        @import url('https://googleapis.com');
+
         body {
-            font-family: 'Malgun Gothic', sans-serif;
-            background-color: #f3f4f6;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
+            font-family: 'Nanum Gothic', sans-serif;
+            background-color: #1A202C;
+            color: #FFF;
             margin: 0;
-            user-select: none;
-        }
-        .quiz-container {
-            background-color: white;
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            text-align: center;
-            width: 420px;
-        }
-        h1 { color: #1f2937; font-size: 24px; margin-bottom: 20px; }
-        
-        .score-board {
-            display: flex;
-            justify-content: space-between;
-            font-size: 16px;
-            font-weight: bold;
-            color: #4b5563;
-            background: #f3f4f6;
-            padding: 10px 15px;
-            border-radius: 8px;
-            margin-bottom: 25px;
-        }
-
-        .word-box {
-            background-color: #f9fafb;
-            border: 2px dashed #d1d5db;
-            border-radius: 12px;
-            padding: 25px 10px;
-            margin-bottom: 25px;
-        }
-
-        .word-display {
-            font-size: 44px;
-            font-weight: bold;
-            color: #111827;
-            letter-spacing: 1px;
-            margin-bottom: 12px;
-        }
-
-        .audio-btn {
-            background-color: #2563eb;
-            color: white;
-            border: none;
-            padding: 8px 16px;
-            font-size: 14px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: background 0.2s;
-        }
-        .audio-btn:hover { background-color: #1d4ed8; }
-
-        .options-list {
+            padding: 20px;
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            margin-bottom: 20px;
+            align-items: center;
+            user-select: none;
         }
 
-        .option-btn {
-            background-color: #ffffff;
-            border: 2px solid #e5e7eb;
-            border-radius: 10px;
-            padding: 15px;
-            font-size: 18px;
-            font-weight: bold;
-            color: #374151;
-            cursor: pointer;
-            transition: all 0.15s ease;
-            text-align: center;
-        }
-        .option-btn:hover {
-            border-color: #2563eb;
-            background-color: #eff6ff;
-        }
-
-        .option-btn.correct {
-            background-color: #10b981 !important;
-            color: white !important;
-            border-color: #10b981 !important;
-        }
-        .option-btn.incorrect {
-            background-color: #ef4444 !important;
-            color: white !important;
-            border-color: #ef4444 !important;
-        }
-
-        .result-msg {
-            font-size: 18px;
-            font-weight: bold;
-            min-height: 25px;
-            margin-top: 15px;
-        }
-        .correct-text { color: #10b981; }
-        .incorrect-text { color: #ef4444; }
-
-        .next-btn {
-            background-color: #1f2937;
-            color: white;
-            border: none;
-            padding: 14px;
-            font-size: 16px;
-            border-radius: 8px;
-            cursor: pointer;
-            margin-top: 15px;
+        .game-box {
+            background-color: #2D3748;
+            padding: 30px;
+            border-radius: 25px;
             width: 100%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            margin-top: 20px;
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            color: #F6AD55;
+            margin: 0 0 10px 0;
+            font-size: 2rem;
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            background-color: #4A5568;
+            padding: 10px 20px;
+            border-radius: 12px;
             font-weight: bold;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .hint-box {
+            background-color: #1A202C;
+            border: 3px dashed #ED8936;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .hint-box:active {
+            transform: scale(0.98);
+        }
+
+        .hint-emoji {
+            font-size: 6rem;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .hint-sub {
+            color: #A0AEC0;
+            margin-top: 5px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .card {
+            background-color: #4A5568;
+            border: 3px solid #718096;
+            border-radius: 18px;
+            padding: 25px 10px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 3.2rem;
+            color: #FFF;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s, border-color 0.2s;
+            box-shadow: 0 5px 0 #2D3748;
+        }
+
+        .card:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #2D3748;
+        }
+
+        .pop-result {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 8rem;
+            pointer-events: none;
+            z-index: 100;
+            transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .pop-result.open {
+            transform: translate(-50%, -50%) scale(1);
         }
     </style>
 </head>
 <body>
 
-<div class="quiz-container" id="quiz-box">
-    <h1>📝 A-Z 영단어 뜻 맞추기</h1>
-    
-    <div class="score-board">
-        <span id="progress">문제: 1 / 26</span>
-        <span id="score">점수: 0점</span>
+    <div class="game-box">
+        <h1>Phonics Game</h1>
+        
+        <div class="status-bar">
+            <!-- 20문제 스케일 업 표시 -->
+            <div>STAGE: <span id="text-stage">1</span> / 20</div>
+            <div>SCORE: <span id="text-score">0</span></div>
+        </div>
+
+        <div class="hint-box" id="btn-sound">
+            <div class="hint-emoji" id="text-emoji">🍎</div>
+            <div class="hint-sub">🔊 소리 다시 듣기 (클릭)</div>
+        </div>
+
+        <div class="grid" id="grid-container"></div>
     </div>
-    
-    <div class="word-box">
-        <div class="word-display" id="word-target">Ready?</div>
-        <button class="audio-btn" id="speak-btn" onclick="speakWord()" style="display:none;">📢 발음 다시 듣기</button>
-    </div>
-    
-    <div class="options-list" id="options-container">
-        <!-- 시작 전에는 비어있음 -->
-    </div>
-    
-    <div class="result-msg" id="result-message"></div>
-    <button class="next-btn" id="next-button" onclick="startQuiz()">▶ 퀴즈 시작하기</button>
-</div>
 
-<script>
-    const quizData = [
-        { word: "apple", meaning: "사과", alts: ["바나나", "포도", "오렌지"] },
-        { word: "bee", meaning: "벌", alts: ["개미", "나비", "지렁이"] },
-        { word: "cake", meaning: "케이크", alts: ["초콜릿", "과자", "아이스크림"] },
-        { word: "drum", meaning: "드럼/북", alts: ["피아노", "기타", "실로폰"] },
-        { word: "eye", meaning: "눈", alts: ["코", "입", "귀"] },
-        { word: "fox", meaning: "여우", alts: ["늑대", "사자", "호랑이"] },
-        { word: "girl", meaning: "소녀", alts: ["소년", "아기", "어른"] },
-        { word: "hawk", meaning: "매/독수리", alts: ["참새", "오리", "닭"] },
-        { word: "igloo", meaning: "이글루", alts: ["동굴", "오두막", "빌딩"] },
-        { word: "jacket", meaning: "재킷/외투", alts: ["바지", "양말", "신발"] },
-        { word: "key", meaning: "열쇠", alts: ["자물쇠", "지갑", "가방"] },
-        { word: "love", meaning: "사랑", alts: ["평화", "슬픔", "기쁨"] },
-        { word: "moon", meaning: "달", alts: ["태양", "지구", "우주"] },
-        { word: "nose", meaning: "코", alts: ["입술", "얼굴", "턱"] },
-        { word: "owl", meaning: "올빼미/부엉이", alts: ["갈매기", "까마귀", "펭귄"] },
-        { word: "pizza", meaning: "피자", alts: ["햄버거", "샌드위치", "치킨"] },
-        { word: "quiz", meaning: "퀴즈", alts: ["시험", "숙제", "발표"] },
-        { word: "radio", meaning: "라디오", alts: ["텔레비전", "컴퓨터", "카메라"] },
-        { word: "school", meaning: "학교", alts: ["병원", "경찰서", "도서관"] },
-        { word: "tennis", meaning: "테니스", alts: ["축구", "농구", "배구"] },
-        { word: "umbrella", meaning: "우산", alts: ["모자", "장갑", "장화"] },
-        { word: "vase", meaning: "꽃병", alts: ["액자", "거울", "시계"] },
-        { word: "wood", meaning: "나무/목재", alts: ["바위", "모래", "철판"] },
-        { word: "xylophone", meaning: "실로폰", alts: ["바이올린", "첼로", "플루트"] },
-        { word: "yellow", meaning: "노란색", alts: ["빨간색", "파란색", "초록색"] },
-        { word: "zoo", meaning: "동물원", alts: ["식물원", "놀이공원", "박물관"] }
-    ];
+    <div class="pop-result" id="pop-emoji">🎉</div>
 
-    let currentIndex = 0;
-    let score = 0;
-    let hasAnswered = false;
-    const tts = window.speechSynthesis;
+    <script>
+        const dataset = [
+            { letter: "Aa", word: "Apple", emoji: "🍎" }, { letter: "Bb", word: "Banana", emoji: "🍌" },
+            { letter: "Cc", word: "Cat", emoji: "🐱" }, { letter: "Dd", word: "Dog", emoji: "🐶" },
+            { letter: "Ee", word: "Egg", emoji: "🥚" }, { letter: "Ff", word: "Fish", emoji: "🐟" },
+            { letter: "Gg", word: "Grapes", emoji: "🍇" }, { letter: "Hh", word: "Hat", emoji: "🎩" },
+            { letter: "Ii", word: "Igloo", emoji: "⛺" }, { letter: "Jj", word: "Jam", emoji: "🍓" },
+            { letter: "Kk", word: "Key", emoji: "🔑" }, { letter: "Ll", word: "Lion", emoji: "🦁" },
+            { letter: "Mm", word: "Monkey", emoji: "🐵" }, { letter: "Nn", word: "Nut", emoji: "🥜" },
+            { letter: "Oo", word: "Octopus", emoji: "🐙" }, { letter: "Pp", word: "Pig", emoji: "🐷" },
+            { letter: "Qq", word: "Queen", emoji: "👑" }, { letter: "Rr", word: "Rabbit", emoji: "🐰" },
+            { letter: "Ss", word: "Sun", emoji: "☀️" }, { letter: "Tt", word: "Tiger", emoji: "🐯" },
+            { letter: "Uu", word: "Umbrella", emoji: "🌂" }, { letter: "Vv", word: "Van", emoji: "🚐" },
+            { letter: "Ww", word: "Watch", emoji: "⌚" }, { letter: "Xx", word: "X-ray", emoji: "🩻" },
+            { letter: "Yy", word: "Yo-yo", emoji: "🪀" }, { letter: "Zz", word: "Zebra", emoji: "🦓" }
+        ];
 
-    // 문제 배열 무작위 섞기
-    quizData.sort(() => 0.5 - Math.random());
+        let stage = 1;
+        let score = 0;
+        let currentQuiz = null;
+        let lockClick = false; 
+        const totalQuizzes = 20; // 목표 문제 수 설정
 
-    // 첫 화면 터치를 유도하는 시작 함수 (브라우저 소리 차단 우회)
-    function startQuiz() {
-        document.getElementById("speak-btn").style.display = "inline-block";
-        document.getElementById("next-button").onclick = nextQuestion;
-        loadQuestion();
-    }
+        const tts = window.speechSynthesis;
+        const textStage = document.getElementById('text-stage');
+        const textScore = document.getElementById('text-score');
+        const textEmoji = document.getElementById('text-emoji');
+        const gridContainer = document.getElementById('grid-container');
+        const popEmoji = document.getElementById('pop-emoji');
+        const btnSound = document.getElementById('btn-sound');
 
-    function loadQuestion() {
-        hasAnswered = false;
-        document.getElementById("result-message").innerText = "";
-        document.getElementById("next-button").style.display = "none";
-        
-        const currentData = quizData[currentIndex];
-        
-        document.getElementById("progress").innerText = `문제: ${currentIndex + 1} / ${quizData.length}`;
-        document.getElementById("word-target").innerText = currentData.word;
-        
-        const optionsContainer = document.getElementById("options-container");
-        optionsContainer.innerHTML = "";
-        
-        const allOptions = [currentData.meaning, ...currentData.alts].sort(() => 0.5 - Math.random());
-        
-        allOptions.forEach(optText => {
-            const btn = document.createElement("button");
-            btn.classList.add("option-btn");
-            btn.innerText = optText;
-            btn.onclick = () => checkAnswer(btn, optText, currentData.meaning);
-            optionsContainer.appendChild(btn);
-        });
+        function startNewGame() {
+            stage = 1;
+            score = 0;
+            textScore.innerText = score;
+            makeQuestion();
+        }
 
-        // 문제를 넘길 때마다 원어민 발음 자동 재생
-        speakWord();
-    }
+        function makeQuestion() {
+            // 20문제가 모두 끝나면 스코어 정산
+            if (stage > totalQuizzes) {
+                alert(`🎉 20문제 완료!\n최종 점수: ${score}점 / 200점`);
+                startNewGame();
+                return;
+            }
 
-    function speakWord() {
-        if (tts.speaking) tts.cancel(); // 이전 발음 꼬임 방지 취소
-        const currentData = quizData[currentIndex];
-        const utterance = new SpeechSynthesisUtterance(currentData.word);
-        utterance.lang = 'en-US';
-        utterance.rate = 0.75; // 기초 중학생들이 듣기 편하도록 살짝 느린 속도
-        tts.speak(utterance);
-    }
+            lockClick = false;
+            textStage.innerText = stage;
 
-    function checkAnswer(selectedBtn, chosenValue, correctValue) {
-        if (hasAnswered) return;
-        hasAnswered = true;
+            currentQuiz = dataset[Math.floor(Math.random() * dataset.length)];
+            textEmoji.innerText = currentQuiz.emoji;
 
-        const resultMsg = document.getElementById("result-message");
-        const allBtns = document.querySelectorAll(".option-btn");
+            let wrongs = dataset.filter(item => item.letter !== currentQuiz.letter);
+            wrongs = wrongs.sort(() => 0.5 - Math.random()).slice(0, 3);
+            const choices = [currentQuiz, ...wrongs].sort(() => 0.5 - Math.random());
 
-        if (chosenValue === correctValue) {
-            selectedBtn.classList.add("correct");
-            resultMsg.innerHTML = `<span class="correct-text">⭕ 정답입니다!</span>`;
-            score += 4;
-            document.getElementById("score").innerText = `점수: ${score}점`;
-        } else {
-            selectedBtn.classList.add("incorrect");
-            resultMsg.innerHTML = `<span class="incorrect-text">❌ 오답! 정답은 [ ${correctValue} ] 입니다.</span>`;
-            
-            allBtns.forEach(btn => {
-                if (btn.innerText === correctValue) {
-                    btn.classList.add("correct");
-                }
+            gridContainer.innerHTML = '';
+            choices.forEach(item => {
+                const button = document.createElement('div');
+                button.className = 'card';
+                button.innerText = item.letter;
+                button.onclick = () => selectCard(item, button);
+                gridContainer.appendChild(button);
             });
+
+            playSound();
         }
 
-        // 정답 판정 후 원어민 소리 피드백으로 한 번 더 들려주기
-        speakWord();
-        
-        document.getElementById("next-button").innerText = "다음 문제 ➡️";
-        document.getElementById("next-button").style.display = "block";
-    }
-
-    function nextQuestion() {
-        if (currentIndex < quizData.length - 1) {
-            currentIndex++;
-            loadQuestion();
-        } else {
-            showFinalScore();
+        function playSound() {
+            try {
+                if (tts) {
+                    tts.cancel(); 
+                    const utterance = new SpeechSynthesisUtterance(currentQuiz.word);
+                    utterance.lang = 'en-US';
+                    utterance.rate = 0.8;
+                    tts.speak(utterance);
+                }
+            } catch (e) {
+                console.log("음성 장치 로드 대기");
+            }
         }
-    }
 
-    function showFinalScore() {
-        const quizBox = document.getElementById("quiz-box");
-        quizBox.innerHTML = `
-            <h1>🏁 퀴즈 종료!</h1>
-            <div class="word-display" style="font-size: 28px; margin: 40px 0;">
-                최종 점수: <span style="color:#2563eb;">${score}점</span>
-            </div>
-            <p style="font-size: 15px; color:#555; font-weight:bold; margin-bottom: 25px;">
-                26개의 모든 알파벳 영단어 학습을 완료했습니다. 참 잘했습니다!
-            </p>
-            <button class="next-btn" style="display:block;" onclick="location.reload()">다시 도전하기</button>
-        `;
-    }
-</script>
+        btnSound.onclick = () => {
+            if (!lockClick) playSound();
+        };
 
+        function selectCard(selected, targetElement) {
+            if (lockClick) return; 
+            lockClick = true;
+
+            if (selected.letter === currentQuiz.letter) {
+                score += 10;
+                textScore.innerText = score;
+                targetElement.style.backgroundColor = "#38A169"; 
+                targetElement.style.borderColor = "#48BB78";
+                showSticker("🎉");
+            } else {
+                targetElement.style.backgroundColor = "#E53E3E"; 
+                targetElement.style.borderColor = "#F56565";
+                showSticker("❌");
+            }
+
+            stage++;
+            setTimeout(makeQuestion, 1000);
+        }
+
+        function showSticker(emoji) {
+            popEmoji.innerText = emoji;
+            popEmoji.classList.add('open');
+            setTimeout(() => {
+                popEmoji.classList.remove('open');
+            }, 700);
+        }
+
+        window.onload = startNewGame;
+    </script>
 </body>
 </html>
